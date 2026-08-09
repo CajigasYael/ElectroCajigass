@@ -1,0 +1,83 @@
+{% extends 'home/base.html' %}
+
+{% block titulo %}
+Inventario
+{% endblock %}
+
+{% block contenido %}
+
+<section class="contenido-inventario">
+
+    <div class="encabezado-seccion">
+
+        <h2>📦 Inventario General</h2>
+
+        <p>
+            Consulta los componentes electrónicos registrados dentro del sistema.
+        </p>
+
+    </div>
+
+    <div class="contador">
+
+        Componentes registrados:
+        <strong>{{ componentes|length }}</strong>
+
+    </div>
+
+    <div class="contenedor-tabla">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Cantidad</th>
+                    <th>Descripción</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for componente in componentes %}
+
+                <tr>
+
+                    <td>{{ componente.nombre }}</td>
+
+                    <td>{{ componente.categoria }}</td>
+
+                    <td>{{ componente.cantidad }}</td>
+
+                    <td>{{ componente.descripcion }}</td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="4">
+
+                        No existen componentes registrados.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

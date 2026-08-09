@@ -1,0 +1,69 @@
+{% extends 'home/base.html' %}
+
+{% block titulo %}
+Inicio | ElectroCajigas
+{% endblock %}
+
+{% block contenido %}
+
+<section class="inicio">
+
+    <div class="bienvenida">
+
+        <div class="texto-bienvenida">
+
+            <h2>Bienvenido a ElectroCajigas</h2>
+
+            <p>
+                ElectroCajigas es un sistema web para consultar 
+                y organizar un inventario de componentes electrónicos.
+            </p>
+
+            <p>
+                Desde esta plataforma puedes revisar los componentes registrados,
+                conocer su categoría, cantidad disponible y visualizar un catalogo de los componentes.
+            </p>
+
+            <a href="{% url 'inventario' %}" class="boton-principal">
+                Ver inventario
+            </a>
+
+        </div>
+
+        <div class="icono-bienvenida">
+            ⚡
+        </div>
+
+    </div>
+
+    <div class="tarjetas-inicio">
+
+        <div class="tarjeta">
+            <span class="icono-tarjeta">📦</span>
+            <h3>Inventario organizado</h3>
+            <p>
+                Consulta los componentes electrónicos almacenados en la base de datos.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <span class="icono-tarjeta">🖼️</span>
+            <h3>Catalogo</h3>
+            <p>
+                Visualiza el componente, categoría, cantidad y una descripción de cada componente.
+            </p>
+        </div>
+
+        <div class="tarjeta">
+            <span class="icono-tarjeta">💾</span>
+            <h3>Base de datos</h3>
+            <p>
+                La información se administra mediante Django y una base de datos SQLite.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

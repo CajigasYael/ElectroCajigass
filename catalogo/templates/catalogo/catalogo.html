@@ -1,0 +1,63 @@
+{% extends 'home/base.html' %}
+{% load static %}
+
+{% block titulo %}
+Catálogo | ElectroCajigas
+{% endblock %}
+
+{% block contenido %}
+
+<section class="catalogo">
+
+    <div class="encabezado-seccion">
+        <h2>🖼️ Catálogo de Componentes</h2>
+
+        <p>
+            Consulta de forma visual los componentes electrónicos registrados.
+        </p>
+    </div>
+
+    <div class="contenedor-catalogo">
+
+        {% for componente in componentes %}
+
+            <div class="tarjeta-catalogo">
+
+                <img 
+                    src="{% static 'img/' %}{{ componente.imagen }}"
+                    alt="{{ componente.nombre }}"
+                >
+
+                <div class="info-catalogo">
+
+                    <h3>{{ componente.nombre }}</h3>
+
+                    <p>
+                        <strong>Categoría:</strong>
+                        {{ componente.categoria }}
+                    </p>
+
+                    <p>
+                        <strong>Cantidad disponible:</strong>
+                        {{ componente.cantidad }}
+                    </p>
+
+                    <p>
+                        {{ componente.descripcion }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No hay componentes disponibles en el catálogo.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
